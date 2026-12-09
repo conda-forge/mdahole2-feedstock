@@ -18,7 +18,6 @@ the HOLE suite of tools to analyze an ion channel pore or
 transporter pathway as a function of time or arbitrary
 order parameters.
 
-
 Current build status
 ====================
 

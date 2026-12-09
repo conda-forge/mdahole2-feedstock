@@ -1,0 +1,82 @@
+schema_version: 1
+
+context:
+  name: mdahole2
+  version: "0.7.0"
+
+recipe:
+  name: ${{ name|lower }}-mdakit
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 25b11d1036dfa5f22462c91b1ca5d72edb178c10b1a4048a64d3b1322ff2d48a
+
+build:
+  number: 1
+
+outputs:
+  - package:
+      name: mdahole2-base
+    build:
+      noarch: python
+      script:
+        file: build_base.sh
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - setuptools >=77.0.0
+        - versioningit
+        - wheel
+        - pip
+      run:
+        - python >=${{ python_min }}
+        - MDAnalysis >=2.8.0
+        - numpy
+    tests:
+      - python:
+          imports:
+            - mdahole2
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+  - package:
+      name: mdahole2
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - hole2
+        - ${{ pin_subpackage('mdahole2-base', exact=True) }}
+    tests:
+      - python:
+          imports:
+            - mdahole2
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+about:
+  summary: An MDAnalysis toolkit interfacing with HOLE
+  description: |
+    mdahole2 is an MDAnalysis toolkit for interfacing with
+    the HOLE suite of tools to analyze an ion channel pore or
+    transporter pathway as a function of time or arbitrary
+    order parameters.
+  license: LGPL-2.1-or-later
+  license_file: LICENSE
+  homepage: https://github.com/MDAnalysis/mdahole2
+  repository: https://github.com/MDAnalysis/mdahole2
+  documentation: https://mdanalysis.org/mdahole2
+
+extra:
+  feedstock-name: mdahole2
+  recipe-maintainers:
+    - lilyminium
+    - IAlibay
+    - orbeckst
